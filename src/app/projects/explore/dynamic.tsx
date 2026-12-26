@@ -7,6 +7,7 @@
 
 import { RepoForkedIcon, RepoIcon, StarIcon } from '@primer/octicons-react';
 import { useState, useEffect } from 'react';
+import { repoSearchUrl } from './repo-search-url.mjs';
 
 const LANGUAGES = [
   'C#',
@@ -56,7 +57,7 @@ export default function ExploreProjectsDynamic() {
 
   const handleSearch = (e: any) => {
     e.preventDefault();
-    fetch(`/api/repos?q=${encodeURIComponent(searchQuery)}&languages=${filters.join(',')}`)
+    fetch(repoSearchUrl(searchQuery, filters))
       .then((response) => response.json())
       .then((data: ProjectsSearchResponse) => {
         setProjects(data.repos);
@@ -70,7 +71,7 @@ export default function ExploreProjectsDynamic() {
         : [...prevFilters, filter];
 
       // Trigger a new search with updated filters
-      fetch(`/api/repos?q=${encodeURIComponent(searchQuery)}&languages=${newFilters.join(',')}`)
+      fetch(repoSearchUrl(searchQuery, newFilters))
         .then((response) => response.json())
         .then((data: ProjectsSearchResponse) => {
           setProjects(data.repos);
