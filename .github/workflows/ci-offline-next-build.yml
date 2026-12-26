@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test project search URL encoding
+        run: node --test src/app/projects/explore/repo-search-url.test.mjs
       - name: Test Next.js build without production credentials
         env:
           NEXT_TELEMETRY_DISABLED: '1'
